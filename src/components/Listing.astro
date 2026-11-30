@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PostRow from './PostRow.astro';
+import type { Post } from '../lib/site';
+
+interface Props {
+  kind: string;
+  name: string;
+  posts: Post[];
+}
+const { kind, name, posts } = Astro.props;
+---
+
+<Base title={`${kind}: ${name}`} description={`Posts filed under “${name}” by Waris Radji.`} noindex>
+  <header class="wrap page-head" data-enter>
+    <p class="eyebrow">{kind}</p>
+    <h1 class="title">{name}</h1>
+    <p class="mono">{posts.length} {posts.length === 1 ? 'post' : 'posts'} · <a class="link" href="/">All writing</a></p>
+  </header>
+  <section class="wrap">
+    <ul class="rows">
+      {posts.map((post) => <PostRow post={post} />)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .page-head .mono {
+    margin-top: 1.25rem;
+  }
+</style>

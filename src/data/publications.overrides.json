@@ -1,0 +1,74 @@
+{
+  "cgHgd_gAAAAJ:4TOpqqG69KYC": {
+    "title": "Pointax: JAX-native PointMaze environment",
+    "label": "Software",
+    "venue": "Open-source library",
+    "year": 2025,
+    "authors": [
+      "Waris Radji"
+    ],
+    "link": "https://github.com/riiswa/pointax"
+  },
+  "cgHgd_gAAAAJ:QIV2ME_5wuYC": {
+    "venue": "Advances in Neural Information Processing Systems (NeurIPS 2026)",
+    "year": 2026
+  },
+  "cgHgd_gAAAAJ:M3ejUd6NZC8C": {
+    "hidden": true,
+    "_note": "arXiv copy of the ICLR 2026 World Models workshop paper (aqlVkmm33-oC)"
+  },
+  "cgHgd_gAAAAJ:aqlVkmm33-oC": {
+    "year": 2026
+  },
+  "cgHgd_gAAAAJ:YOwf2qJgpHMC": {
+    "venue": "Asian Conference on Machine Learning (ACML 2025), PMLR 304, 271–286",
+    "year": 2025,
+    "link": "https://proceedings.mlr.press/v304/radji25a.html"
+  },
+  "cgHgd_gAAAAJ:9ZlFYXVOiuMC": {
+    "venue": "Reinforcement Learning Journal (RLC 2026)",
+    "year": 2026,
+    "link": "https://rlj.cs.umass.edu/2026/papers/Paper134.html"
+  },
+  "cgHgd_gAAAAJ:MXK_kJrjxJIC": {
+    "venue": "European Workshop on Reinforcement Learning (EWRL 2025)",
+    "year": 2025,
+    "authors": [
+      "Anthony Kobanda",
+      "Waris Radji",
+      "Mathieu Petitbois",
+      "Odalric-Ambrym Maillard",
+      "Rémy Portelas"
+    ]
+  },
+  "cgHgd_gAAAAJ:ULOm3_A8WrAC": {
+    "arxiv": "2510.19531",
+    "link": "https://rlj.cs.umass.edu/2025/papers/Paper89.html",
+    "authors": [
+      "Waris Radji",
+      "Odalric-Ambrym Maillard"
+    ]
+  },
+  "cgHgd_gAAAAJ:d1gkVwhDpl0C": {
+    "venue": ""
+  },
+  "cgHgd_gAAAAJ:u-x6o8ySG0sC": {
+    "venue": "arXiv preprint arXiv:2210.04591",
+    "arxiv": "2210.04591",
+    "link": "https://arxiv.org/abs/2210.04591"
+  },
+  "cgHgd_gAAAAJ:roLk4NBRz8UC": {
+    "venue": "RLC 2025 Workshop on Programmatic Reinforcement Learning",
+    "year": 2025,
+    "link": "https://openreview.net/forum?id=n1CfzixauT"
+  },
+  "cgHgd_gAAAAJ:Zph67rFs4hoC": {
+    "venue": "Workshop on World Models 2026",
+    "year": 2026
+  },
+  "cgHgd_gAAAAJ:9yKSN-GCB0IC": {
+    "authors": [
+      "Waris Radji"
+    ]
+  }
+}

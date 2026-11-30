@@ -1,0 +1,279 @@
+{
+  "updated": "2026-11-30",
+  "profile": "https://scholar.google.com/citations?hl=en&user=cgHgd_gAAAAJ",
+  "papers": [
+    {
+      "id": "cgHgd_gAAAAJ:QIV2ME_5wuYC",
+      "title": "Towards instance-dependent regret optimality in Episodic MDPs with Posterior Sampling",
+      "authors": [
+        "Victor Boone",
+        "Cyrille Kone",
+        "Waris Radji",
+        "Odalric-Ambrym Maillard",
+        "Dorian Baudry"
+      ],
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS 2026)",
+      "year": 2026,
+      "arxiv": "2610.26029",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:QIV2ME_5wuYC",
+      "date": "2026-10-19",
+      "doi": "https://doi.org/10.48550/arxiv.2610.26029",
+      "url": "https://arxiv.org/abs/2610.26029",
+      "pdf": "https://arxiv.org/pdf/2610.26029",
+      "link": "https://arxiv.org/abs/2610.26029"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:dhFuZR0502QC",
+      "title": "Transfer Learning in Bandits from Unknown Adaptive Policies: Problem-Dependent Lower and Upper Bounds",
+      "authors": [
+        "Adrien Prévost",
+        "Timothée Mathieu",
+        "Waris Radji",
+        "Odalric-Ambrym Maillard"
+      ],
+      "venue": "arXiv preprint arXiv:2610.21582",
+      "year": 2026,
+      "arxiv": "2610.21582",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:dhFuZR0502QC",
+      "date": "2026-10-15",
+      "doi": "https://doi.org/10.48550/arxiv.2610.21582",
+      "url": "https://arxiv.org/abs/2610.21582",
+      "pdf": "https://arxiv.org/pdf/2610.21582",
+      "link": "https://arxiv.org/abs/2610.21582"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:9ZlFYXVOiuMC",
+      "title": "Bandits for Efficient Experimentation: Adapting to Control Group, Preferences, and Context Drifts",
+      "authors": [
+        "Udvas Das",
+        "Waris Radji",
+        "Debabrota Basu",
+        "Odalric-Ambrym Maillard"
+      ],
+      "venue": "Reinforcement Learning Journal (RLC 2026)",
+      "year": 2026,
+      "arxiv": "2606.09802",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:9ZlFYXVOiuMC",
+      "date": "2026-06-08",
+      "doi": "https://doi.org/10.48550/arxiv.2606.09802",
+      "url": "https://arxiv.org/abs/2606.09802",
+      "pdf": "https://arxiv.org/pdf/2606.09802",
+      "link": "https://rlj.cs.umass.edu/2026/papers/Paper134.html"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:KlAtU1dfN6UC",
+      "title": "Octax: Accelerated CHIP-8 arcade environments for reinforcement learning in JAX",
+      "authors": [
+        "Waris Radji",
+        "Thomas Michel",
+        "Hector Piteau"
+      ],
+      "venue": "International Conference on Learning Representations 2026, 72220-72256",
+      "year": 2026,
+      "arxiv": "2510.01764",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:KlAtU1dfN6UC",
+      "date": "2026-04-20",
+      "doi": "https://doi.org/10.48550/arxiv.2510.01764",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/75a4942c01cec89683de7de83858e21b-Abstract-Conference.html",
+      "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/75a4942c01cec89683de7de83858e21b-Paper-Conference.pdf",
+      "link": "https://arxiv.org/abs/2510.01764"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:M3ejUd6NZC8C",
+      "title": "Intrinsic-Energy Joint Embedding Predictive Architectures Induce Quasimetric Spaces",
+      "authors": [
+        "Anthony Kobanda",
+        "Waris Radji"
+      ],
+      "venue": "arXiv preprint arXiv:2602.12245",
+      "year": 2026,
+      "arxiv": "2602.12245",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:M3ejUd6NZC8C",
+      "date": "2026-02-12",
+      "doi": "https://doi.org/10.48550/arxiv.2602.12245",
+      "url": "http://arxiv.org/abs/2602.12245",
+      "pdf": "https://arxiv.org/pdf/2602.12245",
+      "hidden": true,
+      "_note": "arXiv copy of the ICLR 2026 World Models workshop paper (aqlVkmm33-oC)",
+      "link": "https://arxiv.org/abs/2602.12245"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:aqlVkmm33-oC",
+      "title": "Intrinsic-Energy Joint Embedding Predictive Architectures Induce Quasimetric Spaces",
+      "label": "Tiny Paper",
+      "authors": [
+        "Anthony Kobanda",
+        "Waris Radji"
+      ],
+      "venue": "ICLR 2026 the 2nd Workshop on World Models: Understanding, Modelling and Scaling",
+      "year": 2026,
+      "arxiv": "2602.12245",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:aqlVkmm33-oC",
+      "date": "2026-02-12",
+      "doi": "https://doi.org/10.48550/arxiv.2602.12245",
+      "url": "http://arxiv.org/abs/2602.12245",
+      "pdf": "https://arxiv.org/pdf/2602.12245",
+      "link": "https://arxiv.org/abs/2602.12245"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:_kc_bZDykSQC",
+      "title": "Adaptive Quasimetric Mapping: Principled Topological Abstraction for Robust Offline Goal-Conditioned Navigation",
+      "authors": [
+        "Anthony Kobanda",
+        "Waris Radji",
+        "Odalric-Ambrym Maillard",
+        "Rémy Portelas"
+      ],
+      "venue": "Forty-third International Conference on Machine Learning",
+      "year": 2026,
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:_kc_bZDykSQC",
+      "date": "2026-02-01",
+      "url": "https://proceedings.mlr.press/v306/kobanda26a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/kobanda26a/kobanda26a.pdf",
+      "link": "https://proceedings.mlr.press/v306/kobanda26a.html"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:Zph67rFs4hoC",
+      "title": "How Hard is it to Confuse a World Model?",
+      "authors": [
+        "Waris Radji",
+        "Odalric-Ambrym Maillard"
+      ],
+      "venue": "Workshop on World Models 2026",
+      "year": 2026,
+      "arxiv": "2510.21232",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:Zph67rFs4hoC",
+      "date": "2025-10-24",
+      "doi": "https://doi.org/10.48550/arxiv.2510.21232",
+      "url": "http://arxiv.org/abs/2510.21232",
+      "pdf": "https://arxiv.org/pdf/2510.21232",
+      "link": "https://arxiv.org/abs/2510.21232"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:YOwf2qJgpHMC",
+      "title": "Information-Based Exploration via Random Features for Reinforcement Learning",
+      "authors": [
+        "Waris Radji",
+        "Odalric-Ambrym Maillard"
+      ],
+      "venue": "Asian Conference on Machine Learning (ACML 2025), PMLR 304, 271–286",
+      "year": 2025,
+      "arxiv": "2607.17981",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:YOwf2qJgpHMC",
+      "date": "2025-11-13",
+      "doi": "https://doi.org/10.48550/arxiv.2607.17981",
+      "url": "https://proceedings.mlr.press/v304/radji26a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v304/main/assets/radji26a/radji26a.pdf",
+      "link": "https://proceedings.mlr.press/v304/radji25a.html"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:ULOm3_A8WrAC",
+      "title": "The confusing instance principle for online linear quadratic control",
+      "authors": [
+        "Waris Radji",
+        "Odalric-Ambrym Maillard"
+      ],
+      "venue": "Reinforcement Learning Journal 6, 811–828",
+      "year": 2025,
+      "arxiv": "2510.19531",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:ULOm3_A8WrAC",
+      "link": "https://rlj.cs.umass.edu/2025/papers/Paper89.html",
+      "date": "2025-10-01"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:MXK_kJrjxJIC",
+      "title": "Offline goal-conditioned reinforcement learning with projective quasimetric planning",
+      "authors": [
+        "Anthony Kobanda",
+        "Waris Radji",
+        "Mathieu Petitbois",
+        "Odalric-Ambrym Maillard",
+        "Rémy Portelas"
+      ],
+      "venue": "European Workshop on Reinforcement Learning (EWRL 2025)",
+      "year": 2025,
+      "arxiv": "2506.18847",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:MXK_kJrjxJIC",
+      "link": "https://arxiv.org/abs/2506.18847",
+      "date": "2025-06-01"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:roLk4NBRz8UC",
+      "title": "Evaluating interpretable reinforcement learning by distilling policies into programs",
+      "authors": [
+        "Hector Kohler",
+        "Quentin Delfosse",
+        "Waris Radji",
+        "Riad Akrour",
+        "Philippe Preux"
+      ],
+      "venue": "RLC 2025 Workshop on Programmatic Reinforcement Learning",
+      "year": 2025,
+      "arxiv": "2503.08322",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:roLk4NBRz8UC",
+      "date": "2025-03-11",
+      "doi": "https://doi.org/10.48550/arxiv.2503.08322",
+      "url": "http://arxiv.org/abs/2503.08322",
+      "pdf": "https://arxiv.org/pdf/2503.08322",
+      "link": "https://openreview.net/forum?id=n1CfzixauT"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:4TOpqqG69KYC",
+      "title": "Pointax: JAX-native PointMaze environment",
+      "label": "Software",
+      "authors": [
+        "Waris Radji"
+      ],
+      "venue": "Open-source library",
+      "year": 2025,
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:4TOpqqG69KYC",
+      "link": "https://github.com/riiswa/pointax",
+      "date": "2025-01-01"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:d1gkVwhDpl0C",
+      "title": "Early Empirical Results on Reinforcement Symbolic Learning",
+      "authors": [
+        "Waris Radji",
+        "Corentin Léger",
+        "Lucas Bardisbanian"
+      ],
+      "venue": "",
+      "year": 2023,
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:d1gkVwhDpl0C",
+      "date": "2023-05-23",
+      "url": "https://inria.hal.science/hal-04103795",
+      "pdf": "https://inria.hal.science/hal-04103795v1/document",
+      "link": "https://inria.hal.science/hal-04103795"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:9yKSN-GCB0IC",
+      "title": "E-DIAYN: Evolution Strategies for Unsupervised Skill Discovery in Reinforcement Learning",
+      "label": "Poster",
+      "authors": [
+        "Waris Radji"
+      ],
+      "venue": "",
+      "year": 2023,
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:9yKSN-GCB0IC",
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:9yKSN-GCB0IC",
+      "date": "2023-01-01"
+    },
+    {
+      "id": "cgHgd_gAAAAJ:u-x6o8ySG0sC",
+      "title": "Universal Adversarial Perturbations: Efficiency on a small image dataset",
+      "authors": [
+        "Waris Radji"
+      ],
+      "venue": "arXiv preprint arXiv:2210.04591",
+      "year": 2022,
+      "arxiv": "2210.04591",
+      "scholar": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=cgHgd_gAAAAJ&citation_for_view=cgHgd_gAAAAJ:u-x6o8ySG0sC",
+      "date": "2022-10-10",
+      "doi": "https://doi.org/10.48550/arxiv.2210.04591",
+      "url": "http://arxiv.org/abs/2210.04591",
+      "pdf": "https://arxiv.org/pdf/2210.04591",
+      "link": "https://arxiv.org/abs/2210.04591"
+    }
+  ]
+}

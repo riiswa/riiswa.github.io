@@ -1,0 +1,421 @@
+---
+// A live gridworld showing exploration. The agent starts with no map: it only
+// sees the cells around it. It plans by value iteration on what it has seen,
+// treating unseen cells optimistically (optimism in the face of uncertainty),
+// so it is pulled towards the frontier until it finds the goal. Later episodes
+// start from the same cell and exploit the map it built.
+// Click a cell to move the goal. A new maze starts on its own after each run;
+// Pause stops it. Still (one finished run) under reduced motion.
+---
+
+<figure class="gw" data-gridworld>
+  <canvas
+    role="img"
+    aria-label="A gridworld agent exploring an unknown maze: it reveals cells around it, finds the goal, then takes a shorter path in later episodes."
+  ></canvas>
+  <div class="gw-bar">
+    <span class="mono" data-gw-status aria-live="polite">Exploring</span>
+    <span class="mono gw-hint">Click a cell to move the goal</span>
+    <button type="button" class="gw-btn mono" data-gw-toggle aria-pressed="false">Pause</button>
+  </div>
+</figure>
+
+<style>
+  .gw {
+    margin: 0;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--gw-ratio, 59 / 27);
+    cursor: crosshair;
+    touch-action: manipulation;
+  }
+  .gw-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.4rem;
+  }
+  .gw-hint {
+    margin-left: auto;
+  }
+  [data-gw-status] {
+    font-variant-numeric: tabular-nums;
+  }
+  .gw-btn {
+    min-height: 44px;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .gw-btn:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 640px) {
+    .gw-hint {
+      display: none;
+    }
+    .gw-btn {
+      margin-left: auto;
+    }
+  }
+</style>
+
+<script>
+  const GAMMA = 0.98;
+  const OPTIMISM = 0.2; // value the agent assumes for any cell it has not seen
+  const EPISODES = 3;
+  const STEP_MS = 28;
+  const PAUSE_MS = 700;
+  const NEXT_MAZE_MS = 2500;
+
+  type Phase = 'run' | 'between' | 'rest';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gridworld]')) {
+    const canvas = root.querySelector('canvas')!;
+    const ctx = canvas.getContext('2d')!;
+    const status = root.querySelector<HTMLElement>('[data-gw-status]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let cols = 0;
+    const rows = 27;
+    let cell = 0;
+    let wall: boolean[] = []; // the true maze
+    let seen: boolean[] = []; // what the agent has observed
+    let V: number[] = []; // the agent's value estimate
+    let goal = 0;
+    let start = 0;
+    let agent = 0;
+    let goalKnown = false;
+    let episode = 1;
+    let steps: number[] = [];
+    let trails: number[][] = [];
+    let phase: Phase = 'run';
+    let last = 0;
+    let raf = 0;
+    let visible = false;
+    let paused = false;
+
+    const idx = (x: number, y: number) => y * cols + x;
+    const xy = (i: number) => [i % cols, Math.floor(i / cols)];
+    const around = (i: number, diagonal = false) => {
+      const [x, y] = xy(i);
+      const out: number[] = [];
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          if (!diagonal && dx && dy) continue;
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx >= 0 && ny >= 0 && nx < cols && ny < rows) out.push(idx(nx, ny));
+        }
+      return out;
+    };
+    const open = (i: number) => around(i).filter((n) => !wall[n]);
+
+    function distances(from: number) {
+      const d = new Map([[from, 0]]);
+      const queue = [from];
+      for (let q = 0; q < queue.length; q++) {
+        const c = queue[q];
+        for (const n of open(c)) {
+          if (!d.has(n)) {
+            d.set(n, d.get(c)! + 1);
+            queue.push(n);
+          }
+        }
+      }
+      return d;
+    }
+
+    function maze() {
+      for (let tries = 0; tries < 50; tries++) {
+        wall = Array.from({ length: cols * rows }, () => Math.random() < 0.27);
+        start = idx(1, Math.floor(rows / 2));
+        goal = idx(cols - 2 - Math.floor(Math.random() * 3), 1 + Math.floor(Math.random() * (rows - 2)));
+        wall[start] = wall[goal] = false;
+        const d = distances(start);
+        if (d.has(goal) && d.get(goal)! > cols) {
+          // Fill pockets the agent can never reach so the map reads cleanly.
+          wall = wall.map((w, i) => w || !d.has(i));
+          break;
+        }
+      }
+      seen = new Array(cols * rows).fill(false);
+      goalKnown = false;
+      steps = [];
+      trails = [];
+      episode = 1;
+      beginEpisode();
+    }
+
+    function beginEpisode() {
+      agent = start;
+      trails.push([start]);
+      steps[episode - 1] = 0;
+      observe();
+      plan();
+      phase = 'run';
+      play();
+    }
+
+    // The agent sees its 8 neighbours: walls, open cells and the goal.
+    function observe() {
+      seen[agent] = true;
+      for (const n of around(agent, true)) seen[n] = true;
+      if (seen[goal]) goalKnown = true;
+    }
+
+    // Distance from a set of sources, moving only through cells the agent knows are open
+    // (unseen cells are sources, never corridors).
+    function knownDistances(sources: number[]) {
+      const d = new Int32Array(cols * rows).fill(-1);
+      const queue = sources.slice();
+      sources.forEach((s) => (d[s] = 0));
+      for (let q = 0; q < queue.length; q++) {
+        const c = queue[q];
+        for (const n of around(c)) {
+          if (d[n] < 0 && seen[n] && !wall[n]) {
+            d[n] = d[c] + 1;
+            queue.push(n);
+          }
+        }
+      }
+      return d;
+    }
+
+    // The agent's value function: the fixed point of value iteration on its
+    // model, where unseen cells are worth OPTIMISM and the goal (once seen) 1.
+    // In a deterministic grid that fixed point is max(1·γ^d_goal, OPTIMISM·γ^d_unseen),
+    // so two breadth-first searches give it exactly, fast enough for large mazes.
+    function plan() {
+      const unseen: number[] = [];
+      for (let i = 0; i < seen.length; i++) if (!seen[i]) unseen.push(i);
+      const du = knownDistances(unseen);
+      const dg = goalKnown ? knownDistances([goal]) : null;
+      V = new Array(cols * rows).fill(0);
+      for (let i = 0; i < V.length; i++) {
+        if (!seen[i]) V[i] = OPTIMISM;
+        else if (wall[i]) V[i] = 0;
+        else
+          V[i] = Math.max(
+            du[i] >= 0 ? OPTIMISM * GAMMA ** du[i] : 0,
+            dg && dg[i] >= 0 ? GAMMA ** dg[i] : 0,
+          );
+      }
+    }
+
+    function step() {
+      const next = open(agent).reduce((a, b) => (V[b] > V[a] ? b : a), open(agent)[0]);
+      agent = next;
+      trails[episode - 1].push(next);
+      steps[episode - 1]++;
+      observe();
+      plan();
+      // Safety net: an episode never runs past a few sweeps of the whole grid.
+      return agent !== goal && steps[episode - 1] < cols * rows * 3;
+    }
+
+    // Rounded cells where supported (Safari 16+, Firefox 112+), square ones elsewhere.
+    const box = (x: number, y: number, w: number, h: number, r: number) =>
+      ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h);
+
+    function colour(name: string) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function layout() {
+      const width = canvas.clientWidth;
+      const target = width < 640 ? 11 : 12;
+      const newCols = Math.max(20, Math.round(width / target));
+      cell = width / newCols;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(cell * rows * dpr);
+      root.style.setProperty('--gw-ratio', `${newCols} / ${rows}`);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (newCols !== cols) {
+        cols = newCols;
+        maze();
+      } else {
+        draw();
+      }
+    }
+
+    function draw() {
+      const surface = colour('--surface');
+      const accent = colour('--accent');
+      const ink = colour('--ink');
+      const bg = colour('--bg');
+      const line = colour('--line');
+      const gap = Math.max(1.5, cell * 0.12);
+      const size = cell - gap;
+      const r = Math.min(3, size * 0.2);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < wall.length; i++) {
+        const [x, y] = xy(i);
+        const px = x * cell + gap / 2;
+        const py = y * cell + gap / 2;
+        ctx.beginPath();
+        if (!seen[i]) {
+          // Fog: a small dot where the agent has not looked yet.
+          ctx.arc(px + size / 2, py + size / 2, Math.max(1, size * 0.07), 0, Math.PI * 2);
+          ctx.fillStyle = line;
+          ctx.fill();
+          continue;
+        }
+        box(px, py, size, size, r);
+        if (wall[i]) {
+          ctx.globalAlpha = 0.88;
+          ctx.fillStyle = ink;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          continue;
+        }
+        ctx.fillStyle = surface;
+        ctx.fill();
+        if (V[i] > 0) {
+          ctx.globalAlpha = i === goal && goalKnown ? 1 : 0.06 + 0.75 * Math.pow(V[i], 3);
+          ctx.fillStyle = accent;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      if (goalKnown) {
+        const [gx, gy] = xy(goal);
+        ctx.beginPath();
+        box(gx * cell + cell * 0.34, gy * cell + cell * 0.34, cell * 0.32, cell * 0.32, 2);
+        ctx.fillStyle = bg;
+        ctx.fill();
+      }
+
+      // Start cell: a hollow square.
+      const [sx, sy] = xy(start);
+      ctx.strokeStyle = ink;
+      ctx.globalAlpha = 0.5;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(sx * cell + cell * 0.3, sy * cell + cell * 0.3, cell * 0.4, cell * 0.4);
+      ctx.globalAlpha = 1;
+
+      trails.forEach((trail, k) => {
+        if (trail.length < 2) return;
+        const current = k === trails.length - 1;
+        ctx.beginPath();
+        trail.forEach((t, j) => {
+          const [tx, ty] = xy(t);
+          const cx = tx * cell + cell / 2;
+          const cy = ty * cell + cell / 2;
+          j ? ctx.lineTo(cx, cy) : ctx.moveTo(cx, cy);
+        });
+        ctx.strokeStyle = ink;
+        ctx.globalAlpha = current ? 0.45 : 0.12;
+        ctx.lineWidth = Math.max(1.5, cell * (current ? 0.08 : 0.06));
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+
+      const [ax, ay] = xy(agent);
+      ctx.beginPath();
+      ctx.arc(ax * cell + cell / 2, ay * cell + cell / 2, Math.max(3, cell * 0.36), 0, Math.PI * 2);
+      ctx.fillStyle = ink;
+      ctx.fill();
+
+      const open = wall.filter((w) => !w).length;
+      const mapped = Math.round((100 * seen.filter((s, i) => s && !wall[i]).length) / open);
+      const n = steps[episode - 1] ?? 0;
+      status.textContent =
+        phase === 'rest'
+          ? `Steps per episode: ${steps.join(' → ')} · ${mapped}% mapped`
+          : `Episode ${episode} · ${goalKnown ? 'exploiting' : 'exploring'} · step ${n} · ${mapped}% mapped`;
+    }
+
+    function tick(now: number) {
+      raf = 0;
+      if (paused || !visible) return;
+      const wait = phase === 'between' ? PAUSE_MS : phase === 'rest' ? NEXT_MAZE_MS : STEP_MS;
+      if (now - last >= wait) {
+        last = now;
+        if (phase === 'rest') {
+          maze();
+          return;
+        }
+        if (phase === 'between') {
+          episode++;
+          beginEpisode();
+          return;
+        }
+        if (!step()) phase = episode < EPISODES ? 'between' : 'rest';
+        draw();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function resume() {
+      if (!reduce && !paused && visible && !raf) raf = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (reduce) {
+        // Same episodes, no animation: show where it ends.
+        while (step());
+        while (episode < EPISODES) {
+          episode++;
+          agent = start;
+          trails.push([start]);
+          steps[episode - 1] = 0;
+          plan();
+          while (step());
+        }
+        phase = 'rest';
+        draw();
+        return;
+      }
+      draw();
+      resume();
+    }
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.floor(((e.clientX - rect.left) / rect.width) * cols);
+      const y = Math.floor(((e.clientY - rect.top) / rect.height) * rows);
+      const i = idx(x, y);
+      if (wall[i] || i === goal || i === start || !distances(start).has(i)) return;
+      // The goal moves somewhere the agent has to find again; its map is kept.
+      goal = i;
+      goalKnown = seen[goal];
+      steps = [];
+      trails = [];
+      episode = 1;
+      beginEpisode();
+    });
+    const toggle = root.querySelector<HTMLButtonElement>('[data-gw-toggle]')!;
+    if (reduce) {
+      // No loop to pause: the button draws a new finished run instead.
+      toggle.textContent = 'New maze';
+      toggle.removeAttribute('aria-pressed');
+      toggle.addEventListener('click', maze);
+    } else {
+      toggle.addEventListener('click', () => {
+        paused = !paused;
+        toggle.textContent = paused ? 'Play' : 'Pause';
+        toggle.setAttribute('aria-pressed', String(paused));
+        resume();
+      });
+    }
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      resume();
+    }).observe(canvas);
+    new ResizeObserver(layout).observe(canvas);
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+</script>

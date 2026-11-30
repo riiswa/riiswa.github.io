@@ -1,31 +1,22 @@
 {
-  "name": "hexo-site",
-  "version": "0.0.0",
+  "name": "warisradji.com",
+  "type": "module",
   "private": true,
   "scripts": {
-    "build": "hexo generate",
-    "clean": "hexo clean",
-    "deploy": "hexo deploy",
-    "server": "hexo server"
-  },
-  "hexo": {
-    "version": "4.2.1"
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-urls.mjs",
+    "preview": "astro preview",
+    "check-urls": "node scripts/check-urls.mjs",
+    "publications": "node scripts/update-publications.mjs"
   },
   "dependencies": {
-    "cheerio": "^1.0.0-rc.10",
-    "hexo": "^4.0.0",
-    "hexo-auto-canonical": "^0.1.1",
-    "hexo-clean-css": "^1.0.0",
-    "hexo-generator-archive": "^1.0.0",
-    "hexo-generator-category": "^1.0.0",
-    "hexo-generator-feed": "^2.0.0",
-    "hexo-generator-index": "^1.0.0",
-    "hexo-generator-seo-friendly-sitemap": "0.0.25",
-    "hexo-generator-tag": "^1.0.0",
-    "hexo-html-minifier": "^1.0.0",
-    "hexo-renderer-ejs": "^1.0.0",
-    "hexo-renderer-marked": "^2.0.0",
-    "hexo-renderer-stylus": "^1.1.0",
-    "hexo-server": "^1.0.0"
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "astro": "^7.4.13",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
   }
 }

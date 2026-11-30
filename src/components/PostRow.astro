@@ -1,0 +1,20 @@
+---
+import { postUrl, titleTransition, type Post } from '../lib/site';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const d = post.data.date;
+---
+
+<li class="row post-row">
+  <a href={postUrl(post)}>
+    <time class="mono" datetime={d.toISOString()}>{d.toISOString().slice(0, 10)}</time>
+    <h3 lang={post.data.lang} style={titleTransition(post)}>
+      {post.data.title}
+      {post.data.lang !== 'en' && <span class="chip">{post.data.lang.toUpperCase()}</span>}
+    </h3>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+</li>

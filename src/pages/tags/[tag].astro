@@ -1,0 +1,18 @@
+---
+import Listing from '../../components/Listing.astro';
+import { getPosts, slugize } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const names = new Map<string, string>();
+  posts.forEach((p) => p.data.tags.forEach((t) => names.set(slugize(t), t)));
+  return [...names].map(([tag, name]) => ({
+    params: { tag },
+    props: { name, posts: posts.filter((p) => p.data.tags.some((t) => slugize(t) === tag)) },
+  }));
+}
+
+const { name, posts } = Astro.props;
+---
+
+<Listing kind="Tag" name={name} posts={posts} />
