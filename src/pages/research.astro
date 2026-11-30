@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import PubItem from '../components/PubItem.astro';
+import { SITE } from '../lib/site';
+import { publications, scholar } from '../lib/publications';
+
+const years = [...new Set(publications.map((p) => p.year ?? 0))].sort((a, b) => b - a);
+const kinds = ['All', 'Published', 'Workshop', 'Preprint', 'Software'] as const;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Research — ${SITE.name}`,
+  url: `${SITE.url}/research/`,
+  about: { '@type': 'Person', name: SITE.name, url: SITE.url },
+  hasPart: publications.map((p) => ({
+    '@type': 'ScholarlyArticle',
+    headline: p.title,
+    author: p.authors.map((name) => ({ '@type': 'Person', name })),
+    datePublished: p.year ? String(p.year) : undefined,
+    url: p.link,
+  })),
+};
+---
+
+<Base
+  title="Research"
+  description={`Publications by ${SITE.name} on reinforcement learning: lower bounds, exploration, bandits, goal-conditioned RL and JAX environments. Synced from Google Scholar.`}
+  jsonLd={jsonLd}
+>
+  <header class="wrap page-head" data-enter>
+    <p class="eyebrow">Research</p>
+    <h1 class="title">Papers and code</h1>
+    <p class="lead">
+      My work asks how hard a learning problem is and how close an algorithm can get to that limit: lower bounds
+      built from confusing instances, exploration in bandits and MDPs, offline goal-conditioned RL, and the fast JAX
+      environments I use to test all of it.
+      I'm supervised by <a class="link accent" href="https://odalric-ambrymmaillard.github.io/">Odalric-Ambrym Maillard</a>,
+      at <a class="link accent" href="https://www.inria.fr/en">Inria</a> in the <a class="link accent" href={SITE.affiliationUrl}>Scool</a> project team.
+    </p>
+  </header>
+
+  <section class="wrap" aria-label="Publications">
+    <div class="filters" role="group" aria-label="Filter publications">
+      {kinds.map((k, i) => (
+        <button type="button" class="filter" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {k}
+        </button>
+      ))}
+    </div>
+
+    {years.map((year) => (
+      <div class="year" data-year>
+        <h2 class="mono year-label">{year || 'Undated'}</h2>
+        <ul class="rows">
+          {publications.filter((p) => (p.year ?? 0) === year).map((pub) => <PubItem pub={pub} />)}
+        </ul>
+      </div>
+    ))}
+
+    <p class="mono sync">
+      Synced from <a class="link" href={scholar.profile}>Google Scholar</a> on {scholar.updated}.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .accent {
+    color: var(--accent);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .filter {
+    min-height: 44px;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: 500 0.9rem var(--sans);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s var(--ease);
+  }
+  .filter:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .filter:active {
+    transform: scale(0.98);
+  }
+  .filter[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .year-label {
+    margin: 2.5rem 0 0.75rem;
+    font-size: 0.85rem;
+  }
+  .year[hidden] {
+    display: none;
+  }
+  .sync {
+    margin: 2.5rem 0 0;
+  }
+</style>
+
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const kind = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      document.querySelectorAll<HTMLElement>('.pub').forEach((li) => {
+        li.hidden = kind !== 'All' && li.dataset.kind !== kind;
+      });
+      document.querySelectorAll<HTMLElement>('[data-year]').forEach((group) => {
+        group.hidden = !group.querySelector('.pub:not([hidden])');
+      });
+    }),
+  );
+</script>

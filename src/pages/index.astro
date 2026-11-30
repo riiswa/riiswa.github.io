@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import PostRow from '../components/PostRow.astro';
+import PubItem from '../components/PubItem.astro';
+import Icon from '../components/Icon.astro';
+import GridWorld from '../components/GridWorld.astro';
+import { SITE, getPosts } from '../lib/site';
+import { publications } from '../lib/publications';
+
+const posts = await getPosts();
+const recent = publications.slice(0, 3);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: SITE.url,
+  jobTitle: SITE.role,
+  affiliation: { '@type': 'ResearchOrganization', name: 'Inria', url: 'https://www.inria.fr/' },
+  knowsAbout: [
+    'Reinforcement learning',
+    'Multi-armed bandits',
+    'Exploration',
+    'Goal-conditioned RL',
+    'JAX',
+    'CAD',
+    '3D printing',
+    'Electronics',
+    'Streetlifting',
+  ],
+  sameAs: [SITE.links.scholar, SITE.links.github, SITE.links.linkedin, SITE.links.x, SITE.links.instagram],
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  author: { '@type': 'Person', name: SITE.name },
+};
+---
+
+<Base type="profile" jsonLd={[person, website]}>
+  <section class="wrap intro" data-enter>
+    <p class="eyebrow">PhD student · Inria Scool</p>
+    <h1 class="display name" aria-label={SITE.name}>
+      {[...SITE.name].map((ch) => (ch === ' ' ? ' ' : <span aria-hidden="true">{ch}</span>))}
+    </h1>
+    <div class="bio">
+      <p class="lead">
+        I'm in the last year of a PhD in reinforcement learning at <a class="link accent" href={SITE.affiliationUrl}>Inria</a>.
+        I study what makes decision problems hard (lower bounds, exploration, confusing instances) and build fast RL
+        environments in JAX.
+      </p>
+      <p class="lead">
+        Outside research I like engineering in the broad sense: CAD, mechanical design, 3D printing, electronics. I'm
+        also a streetlifting athlete, and I created the <a class="link accent" href={SITE.links.ris}>RIS Score</a>, the
+        formula competitions and federations around the world use to rank streetlifters across bodyweights.
+      </p>
+    </div>
+    <div class="socials">
+      <a class="icon-link" href={SITE.links.scholar} aria-label="Google Scholar" rel="me"><Icon name="scholar" /></a>
+      <a class="icon-link" href={SITE.links.github} aria-label="GitHub" rel="me"><Icon name="github" /></a>
+      <a class="icon-link" href={SITE.links.x} aria-label="X (@riiswax)" rel="me"><Icon name="x" /></a>
+      <a class="icon-link" href={SITE.links.instagram} aria-label="Instagram (@riiswa)" rel="me"><Icon name="instagram" /></a>
+      <a class="icon-link" href={SITE.links.linkedin} aria-label="LinkedIn" rel="me"><Icon name="linkedin" /></a>
+      <a class="icon-link" href="/atom.xml" aria-label="RSS feed"><Icon name="rss" /></a>
+    </div>
+  </section>
+
+  <section class="wrap gridworld" aria-label="Live gridworld">
+    <GridWorld />
+  </section>
+
+  <section class="wrap section" aria-labelledby="writing">
+    <div class="section-head">
+      <h2 id="writing" class="h2">Writing</h2>
+      <span class="mono">{posts.length} posts</span>
+    </div>
+    <ul class="rows">
+      {posts.map((post) => <PostRow post={post} />)}
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="papers">
+    <div class="section-head">
+      <h2 id="papers" class="h2">Recent papers</h2>
+      <a class="mono link" href="/research/">All papers →</a>
+    </div>
+    <ul class="rows">
+      {recent.map((pub) => <PubItem pub={pub} />)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-block: clamp(3.5rem, 10vw, 7rem) clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .intro .display {
+    margin-top: 1rem;
+  }
+  .bio .lead {
+    margin: 1.5rem 0 0;
+  }
+  .bio .lead + .lead {
+    margin-top: 1rem;
+  }
+  /* Letters lean into the italic cut under the pointer. */
+  .name span {
+    display: inline-block;
+    transition: color 0.3s;
+  }
+  .name span:hover {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .gridworld {
+    padding-block: 1rem clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .accent {
+    color: var(--accent);
+  }
+  .socials {
+    display: flex;
+    gap: 0.25rem;
+    margin: 1.5rem 0 0 -0.7rem;
+  }
+  .section-head {
+    margin-bottom: 1rem;
+    align-items: baseline;
+  }
+</style>

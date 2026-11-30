@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="This page does not exist." noindex>
+  <section class="wrap page-head" data-enter>
+    <p class="eyebrow">404</p>
+    <h1 class="title">This state is unreachable.</h1>
+    <p class="lead">No policy leads here. The page may have moved, or the link has a typo.</p>
+    <p class="actions"><a class="btn btn-solid" href="/">Back to the writing <span class="arrow" aria-hidden="true">→</span></a></p>
+  </section>
+</Base>
+
+<style>
+  .actions {
+    margin-top: 2rem;
+  }
+</style>
